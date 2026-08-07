@@ -1,0 +1,4 @@
+node_modules/
+.githuman/
+*.tgz
+.DS_Store

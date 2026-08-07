@@ -1,0 +1,57 @@
+{
+  "name": "pi-ghsa",
+  "version": "0.1.0",
+  "description": "Pi extension that loads GitHub security advisories into the agent context",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "github",
+    "ghsa",
+    "security-advisory"
+  ],
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcollina/pi-ghsa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mcollina/pi-ghsa/issues"
+  },
+  "homepage": "https://github.com/mcollina/pi-ghsa#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "extensions",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/ghsa.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^0.84.0",
+    "@earendil-works/pi-tui": "^0.84.0",
+    "@types/node": "^24.10.0",
+    "typebox": "^1.3.11",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
