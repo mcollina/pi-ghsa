@@ -1,6 +1,6 @@
 {
   "name": "pi-ghsa",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pi extension that loads GitHub security advisories into the agent context",
   "type": "module",
   "keywords": [
