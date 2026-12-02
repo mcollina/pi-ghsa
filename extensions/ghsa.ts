@@ -288,6 +288,9 @@ export default function ghsaExtension(pi: ExtensionAPI): void {
   pi.on("session_tree", (_event, ctx) => restoreLoadedKeys(ctx));
 
   pi.on("before_agent_start", async (event, ctx) => {
+    // Custom-message turns have no prompt; older Pi user events have no messageType.
+    if (!("prompt" in event) || typeof event.prompt !== "string") return;
+
     const references = findAdvisoryReferences(event.prompt)
       .filter((reference) => !loadedKeys.has(reference.key))
       .slice(0, MAX_AUTO_ADVISORIES);
